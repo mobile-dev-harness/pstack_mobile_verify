@@ -1,0 +1,23 @@
+[
+  {
+    "method": "PROPFIND",
+    "raw_path": "/",
+    "decoded_path": "/",
+    "status": 207,
+    "note": "root"
+  },
+  {
+    "method": "PROPFIND",
+    "raw_path": "/",
+    "decoded_path": "/",
+    "status": 207,
+    "note": "root"
+  },
+  {
+    "method": "PROPFIND",
+    "raw_path": "/Season%20",
+    "decoded_path": "/Season ",
+    "status": 404,
+    "note": "mismatch(query='')"
+  }
+]

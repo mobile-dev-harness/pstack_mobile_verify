@@ -1,0 +1,58 @@
+[
+  {
+    "method": "PROPFIND",
+    "raw_path": "/",
+    "decoded_path": "/",
+    "status": 207,
+    "note": "root"
+  },
+  {
+    "method": "PROPFIND",
+    "raw_path": "/",
+    "decoded_path": "/",
+    "status": 207,
+    "note": "root"
+  },
+  {
+    "method": "PROPFIND",
+    "raw_path": "/Season%20%231%20%5B100%25%5D/",
+    "decoded_path": "/Season #1 [100%]/",
+    "status": 207,
+    "note": "dir-match"
+  },
+  {
+    "method": "PROPFIND",
+    "raw_path": "/Season%20%231%20%5B100%25%5D/Episode%20%2301%3F.mp4",
+    "decoded_path": "/Season #1 [100%]/Episode #01?.mp4",
+    "status": 207,
+    "note": "file-stat-match"
+  },
+  {
+    "method": "GET",
+    "raw_path": "/Season%20%231%20%5B100%25%5D/Episode%20%2301%3F.mp4",
+    "decoded_path": "/Season #1 [100%]/Episode #01?.mp4",
+    "status": 200,
+    "note": "file-match"
+  },
+  {
+    "method": "GET",
+    "raw_path": "/Season%20%231%20%5B100%25%5D/Episode%20%2301%3F.mp4",
+    "decoded_path": "/Season #1 [100%]/Episode #01?.mp4",
+    "status": 206,
+    "note": "file-match"
+  },
+  {
+    "method": "PROPFIND",
+    "raw_path": "/Season%20%231%20%5B100%25%5D/Episode%20%2301%3F.mp4",
+    "decoded_path": "/Season #1 [100%]/Episode #01?.mp4",
+    "status": 207,
+    "note": "file-stat-match"
+  },
+  {
+    "method": "GET",
+    "raw_path": "/Season%20%231%20%5B100%25%5D/Episode%20%2301%3F.mp4",
+    "decoded_path": "/Season #1 [100%]/Episode #01?.mp4",
+    "status": 206,
+    "note": "file-match"
+  }
+]

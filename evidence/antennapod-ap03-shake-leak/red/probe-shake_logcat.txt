@@ -1,0 +1,26 @@
+12-11 08:41:07.553  8206  8206 D ClockSleepTimer: playback position updated
+12-11 08:41:08.552  8206  8206 D ClockSleepTimer: playback position updated
+12-11 08:41:09.553  8206  8206 D ClockSleepTimer: playback position updated
+12-11 08:41:10.553  8206  8206 D ClockSleepTimer: playback position updated
+12-11 08:41:11.553  8206  8206 D ClockSleepTimer: playback position updated
+12-11 08:41:12.554  8206  8206 D ClockSleepTimer: playback position updated
+12-11 08:41:13.553  8206  8206 D ClockSleepTimer: playback position updated
+12-11 08:41:13.553  8206  8206 D ClockSleepTimer: Sleep timer is about to expire
+12-11 08:41:14.553  8206  8206 D ClockSleepTimer: playback position updated
+12-11 08:41:14.553  8206  8206 D ClockSleepTimer: Sleep timer is about to expire
+12-11 08:41:15.553  8206  8206 D ClockSleepTimer: playback position updated
+12-11 08:41:15.553  8206  8206 D ClockSleepTimer: Sleep timer is about to expire
+12-11 08:41:16.450  8206  8206 D ShakeListener: Detected shake 3.563519382193405
+12-11 08:41:16.525  8206  8206 D ShakeListener: Detected shake 3.563519382193405
+12-11 08:41:16.606  8206  8206 D ShakeListener: Detected shake 3.563519382193405
+12-11 08:41:16.626  8206  8206 D ClockSleepTimer: playback position updated
+12-11 08:41:16.688  8206  8206 D ShakeListener: Detected shake 3.563519382193405
+12-11 08:41:16.722  8206  8206 D ShakeListener: Detected shake 3.563519382193405
+12-11 08:41:16.779  8206  8206 D ShakeListener: Detected shake 3.563519382193405
+12-11 08:41:16.874  8206  8206 D ShakeListener: Detected shake 3.563519382193405
+12-11 08:41:16.982  8206  8206 D ShakeListener: Detected shake 3.563519382193405
+12-11 08:41:16.995  8206  8206 D ShakeListener: Detected shake 3.563519382193405
+12-11 08:41:17.082  8206  8206 D ShakeListener: Detected shake 3.563519382193405
+12-11 08:41:17.123  8206  8206 D ShakeListener: Detected shake 3.563519382193405
+12-11 08:41:17.554  8206  8206 D ClockSleepTimer: playback position updated
+12-11 08:41:18.553  8206  8206 D ClockSleepTimer: playback position updated

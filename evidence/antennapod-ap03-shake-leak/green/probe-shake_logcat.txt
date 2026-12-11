@@ -1,0 +1,12 @@
+12-11 08:42:33.097  8668  8668 D ClockSleepTimer: playback position updated
+12-11 08:42:34.094  8668  8668 D ClockSleepTimer: playback position updated
+12-11 08:42:34.094  8668  8668 D ClockSleepTimer: Sleep timer is about to expire
+12-11 08:42:35.096  8668  8668 D ClockSleepTimer: playback position updated
+12-11 08:42:35.096  8668  8668 D ClockSleepTimer: Sleep timer is about to expire
+12-11 08:42:36.095  8668  8668 D ClockSleepTimer: playback position updated
+12-11 08:42:36.096  8668  8668 D ClockSleepTimer: Sleep timer is about to expire
+12-11 08:42:37.093  8668  8668 D ClockSleepTimer: playback position updated
+12-11 08:42:37.093  8668  8668 D ClockSleepTimer: Sleep timer is about to expire
+12-11 08:42:37.124  8668  8668 D ShakeListener: Detected shake 3.563519382193405
+12-11 08:42:38.096  8668  8668 D ClockSleepTimer: playback position updated
+12-11 08:42:39.094  8668  8668 D ClockSleepTimer: playback position updated

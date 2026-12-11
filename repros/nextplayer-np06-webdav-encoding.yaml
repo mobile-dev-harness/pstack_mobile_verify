@@ -1,0 +1,136 @@
+id: nextplayer-np06-webdav-encoding
+title: "Next Player NP-06: WebDAV path segments with reserved chars (# ? % [ ]) fail with 404/truncation"
+pstack_ref: "https://mobile-dev-harness.github.io/pstack_mobile_landing/?repo=nextplayer#cases"
+
+app:
+  repo: "anilbeesetti/nextplayer"
+  package: "dev.anilbeesetti.nextplayer.debug"
+  red_ref: "origin/main (17354e9)"
+  green_ref: "fix/webdav-url-path-encoding (eeb590d)"
+  protected_bug_files:
+    - "core/media/src/main/java/dev/anilbeesetti/nextplayer/core/media/network/clients/WebDavClient.kt"
+
+device:
+  platform: android
+  recommended_avd: "pmv_api35_phone"
+  system_image: "system-images;android-35;google_apis;arm64-v8a"
+
+seeding:
+  tier: 1
+  description: "Start offline `LocalWebDavServer` serving `Season #1 [100%]/Episode #01?.mp4`, bridge via `adb reverse tcp:18080`, add WebDAV server `127.0.0.1:18080` through Next Player UI, browse directory and open video."
+
+steps:
+  - action: clear_app_data
+  - action: grant_permissions
+    permissions:
+      - "android.permission.READ_MEDIA_VIDEO"
+      - "android.permission.POST_NOTIFICATIONS"
+      - "MANAGE_EXTERNAL_STORAGE"
+  - action: start_webdav_server
+    name: "webdav"
+    port: 18080
+    reverse: true
+    media: "{FIXTURE_DIR}/pmv_sample.mp4"
+    dir_name: "Season #1 [100%]"
+    file_name: "Episode #01?.mp4"
+  - action: open_app
+  - action: sleep
+    seconds: 2.0
+  - action: tap_selector
+    content_desc: "Network"
+    timeout_sec: 10.0
+  - action: sleep
+    seconds: 1.0
+  - action: tap
+    x: 868
+    y: 2230
+  - action: sleep
+    seconds: 1.0
+  - action: tap_selector
+    text: "WEBDAV"
+    timeout_sec: 8.0
+  - action: sleep
+    seconds: 0.4
+  - action: tap_selector
+    text: "Name"
+    timeout_sec: 5.0
+  - action: type_text
+    text: "PMVWebDAV"
+  - action: tap_selector
+    text: "Host"
+    timeout_sec: 5.0
+  - action: type_text
+    text: "127.0.0.1"
+  - action: tap_selector
+    text_contains: "Port (default"
+    timeout_sec: 5.0
+  - action: type_text
+    text: "18080"
+  - action: keyevent
+    key: "KEYCODE_BACK"
+  - action: sleep
+    seconds: 0.5
+  - action: tap_selector
+    text: "Test & Save"
+    timeout_sec: 8.0
+  - action: sleep
+    seconds: 2.0
+  - action: tap_selector
+    text: "PMVWebDAV"
+    timeout_sec: 8.0
+  - action: sleep
+    seconds: 1.5
+  - action: screenshot
+    name: "01-webdav-root-listing.png"
+  - action: tap_selector
+    text: "Season #1 [100%]"
+    timeout_sec: 8.0
+  - action: sleep
+    seconds: 2.0
+  - action: screenshot
+    name: "02-browse-reserved-dir.png"
+  - action: probe_ui
+    text: "Episode #01?.mp4"
+    save_as: "episode_visible"
+  - action: tap_selector_optional
+    text: "Episode #01?.mp4"
+    timeout_sec: 3.0
+  - action: sleep
+    seconds: 3.0
+  - action: screenshot
+    name: "03-after-open-reserved-file.png"
+  - action: probe_mock_server
+    server: "webdav"
+    save_as: "webdav_requests"
+
+assertions:
+  red:
+    - probe: "episode_visible"
+      field: "found"
+      op: "=="
+      value: false
+    - probe: "webdav_requests"
+      field: "has_404"
+      op: "=="
+      value: true
+    - probe: "webdav_requests"
+      field: "has_dir_match"
+      op: "=="
+      value: false
+  green:
+    - probe: "episode_visible"
+      field: "found"
+      op: "=="
+      value: true
+    - probe: "webdav_requests"
+      field: "has_404"
+      op: "=="
+      value: false
+    - probe: "webdav_requests"
+      field: "has_dir_match"
+      op: "=="
+      value: true
+    - probe: "webdav_requests"
+      field: "has_file_match"
+      op: "=="
+      value: true

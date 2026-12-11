@@ -1,0 +1,161 @@
+{
+  "case_id": "nextplayer-np01-controls-autohide",
+  "phase": "green",
+  "driver": "madeagents-mobile-use-env",
+  "serial": "emulator-5554",
+  "timestamp_utc": "2026-12-11T16:46:40.976728+00:00",
+  "passed": true,
+  "assertions": [
+    {
+      "probe": "controls_on_resume",
+      "field": "found",
+      "op": "==",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "probe": "controls_after_autohide_wait",
+      "field": "found",
+      "op": "==",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    }
+  ],
+  "probes": {
+    "controls_on_resume": {
+      "found": true,
+      "node": {
+        "text": "",
+        "content_desc": "Play/Pause",
+        "resource_id": "",
+        "class_name": "android.view.View",
+        "clickable": false,
+        "enabled": true,
+        "bounds": [
+          1137,
+          477,
+          1263,
+          603
+        ],
+        "center": [
+          1200,
+          540
+        ]
+      },
+      "total_nodes": 76
+    },
+    "controls_after_autohide_wait": {
+      "found": false,
+      "node": null,
+      "total_nodes": 9
+    }
+  },
+  "steps": [
+    {
+      "index": 1,
+      "action": "shell",
+      "output": ""
+    },
+    {
+      "index": 2,
+      "action": "clear_app_data",
+      "package": "dev.anilbeesetti.nextplayer.debug"
+    },
+    {
+      "index": 3,
+      "action": "grant_permissions",
+      "granted": [
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.POST_NOTIFICATIONS",
+        "MANAGE_EXTERNAL_STORAGE"
+      ]
+    },
+    {
+      "index": 4,
+      "action": "shell",
+      "output": ""
+    },
+    {
+      "index": 5,
+      "action": "push_file",
+      "result": {
+        "serial": "emulator-5554",
+        "local": "pmv_sample.mp4",
+        "remote": "/sdcard/Movies/pmv_sample.mp4"
+      }
+    },
+    {
+      "index": 6,
+      "action": "shell",
+      "output": "Starting: Intent { act=android.intent.action.VIEW dat=file:///... typ=video/mp4 cmp=dev.anilbeesetti.nextplayer.debug/dev.anilbeesetti.nextplayer.feature.player.PlayerActivity (has extras) }"
+    },
+    {
+      "index": 7,
+      "action": "sleep"
+    },
+    {
+      "index": 8,
+      "action": "mock_bg_resume",
+      "result": {
+        "serial": "emulator-5554",
+        "package": "dev.anilbeesetti.nextplayer.debug",
+        "resumed_after_sec": 2.0
+      }
+    },
+    {
+      "index": 9,
+      "action": "sleep"
+    },
+    {
+      "index": 10,
+      "action": "probe_ui",
+      "probe": {
+        "found": true,
+        "node": {
+          "text": "",
+          "content_desc": "Play/Pause",
+          "resource_id": "",
+          "class_name": "android.view.View",
+          "clickable": false,
+          "enabled": true,
+          "bounds": [
+            1137,
+            477,
+            1263,
+            603
+          ],
+          "center": [
+            1200,
+            540
+          ]
+        },
+        "total_nodes": 76
+      }
+    },
+    {
+      "index": 11,
+      "action": "screenshot",
+      "screenshot": "evidence/nextplayer-np01-controls-autohide/green/01-resumed-immediate.png"
+    },
+    {
+      "index": 12,
+      "action": "sleep"
+    },
+    {
+      "index": 13,
+      "action": "probe_ui",
+      "probe": {
+        "found": false,
+        "node": null,
+        "total_nodes": 9
+      }
+    },
+    {
+      "index": 14,
+      "action": "screenshot",
+      "screenshot": "evidence/nextplayer-np01-controls-autohide/green/02-after-autohide-window.png"
+    }
+  ]
+}

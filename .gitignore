@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.pmv-worktrees/
+*.apk
+*.mp4
+*.mp3
+.DS_Store

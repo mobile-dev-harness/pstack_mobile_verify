@@ -1,0 +1,177 @@
+{
+  "case_id": "nextplayer-np03-volume-broadcast",
+  "phase": "green",
+  "driver": "madeagents-mobile-use-env",
+  "serial": "emulator-5554",
+  "timestamp_utc": "2026-12-11T16:55:09.213699+00:00",
+  "passed": true,
+  "assertions": [
+    {
+      "probe": "volume_overlay_after_broadcast",
+      "field": "found",
+      "op": "==",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "probe": "volume_overlay_after_broadcast",
+      "field": "texts_csv",
+      "op": "contains",
+      "expected": "93",
+      "actual": "93",
+      "passed": true
+    }
+  ],
+  "probes": {
+    "u2_warmup": {
+      "found": false,
+      "node": null,
+      "total_nodes": 9,
+      "texts": [],
+      "texts_csv": ""
+    },
+    "volume_overlay_after_broadcast": {
+      "found": true,
+      "node": {
+        "text": "93",
+        "content_desc": "",
+        "resource_id": "",
+        "class_name": "android.widget.TextView",
+        "clickable": false,
+        "enabled": true,
+        "bounds": [
+          233,
+          288,
+          275,
+          341
+        ],
+        "center": [
+          254,
+          314
+        ]
+      },
+      "total_nodes": 14,
+      "texts": [
+        "93"
+      ],
+      "texts_csv": "93"
+    },
+    "audio_stream_after_broadcast": {
+      "serial": "emulator-5554",
+      "stream_music_summary": "- STREAM_MUSIC:\n   Muted: false\n   Muted Internally: false\n   Min: 0\n   Max: 15\n   streamVolume:14\n   Current: 2 (speaker): 14, 40000000 (default): 5\n   Devices: speaker(2)\n   Volume Group: AUDIO_STREAM_MUSIC\n",
+      "raw_length": 49993
+    }
+  },
+  "steps": [
+    {
+      "index": 1,
+      "action": "shell",
+      "output": ""
+    },
+    {
+      "index": 2,
+      "action": "clear_app_data",
+      "package": "dev.anilbeesetti.nextplayer.debug"
+    },
+    {
+      "index": 3,
+      "action": "grant_permissions",
+      "granted": [
+        "android.permission.READ_MEDIA_VIDEO",
+        "MANAGE_EXTERNAL_STORAGE"
+      ]
+    },
+    {
+      "index": 4,
+      "action": "push_file",
+      "result": {
+        "serial": "emulator-5554",
+        "local": "pmv_sample.mp4",
+        "remote": "/sdcard/Movies/pmv_sample.mp4"
+      }
+    },
+    {
+      "index": 5,
+      "action": "shell",
+      "output": "[V] will control stream=3 (STREAM_MUSIC)\n[V] will set volume to index=3\n[V] Connecting to AudioService"
+    },
+    {
+      "index": 6,
+      "action": "sleep"
+    },
+    {
+      "index": 7,
+      "action": "shell",
+      "output": "Starting: Intent { act=android.intent.action.VIEW dat=file:///... typ=video/mp4 cmp=dev.anilbeesetti.nextplayer.debug/dev.anilbeesetti.nextplayer.feature.player.PlayerActivity }"
+    },
+    {
+      "index": 8,
+      "action": "sleep"
+    },
+    {
+      "index": 9,
+      "action": "probe_ui",
+      "probe": {
+        "found": false,
+        "node": null,
+        "total_nodes": 9,
+        "texts": [],
+        "texts_csv": ""
+      }
+    },
+    {
+      "index": 10,
+      "action": "shell",
+      "output": "[V] will control stream=3 (STREAM_MUSIC)\n[V] will set volume to index=14\n[V] Connecting to AudioService"
+    },
+    {
+      "index": 11,
+      "action": "sleep"
+    },
+    {
+      "index": 12,
+      "action": "probe_ui",
+      "probe": {
+        "found": true,
+        "node": {
+          "text": "93",
+          "content_desc": "",
+          "resource_id": "",
+          "class_name": "android.widget.TextView",
+          "clickable": false,
+          "enabled": true,
+          "bounds": [
+            233,
+            288,
+            275,
+            341
+          ],
+          "center": [
+            254,
+            314
+          ]
+        },
+        "total_nodes": 14,
+        "texts": [
+          "93"
+        ],
+        "texts_csv": "93"
+      }
+    },
+    {
+      "index": 13,
+      "action": "screenshot",
+      "screenshot": "evidence/nextplayer-np03-volume-broadcast/green/01-volume-overlay-after-broadcast.png"
+    },
+    {
+      "index": 14,
+      "action": "probe_audio",
+      "probe": {
+        "serial": "emulator-5554",
+        "stream_music_summary": "- STREAM_MUSIC:\n   Muted: false\n   Muted Internally: false\n   Min: 0\n   Max: 15\n   streamVolume:14\n   Current: 2 (speaker): 14, 40000000 (default): 5\n   Devices: speaker(2)\n   Volume Group: AUDIO_STREAM_MUSIC\n",
+        "raw_length": 49993
+      }
+    }
+  ]
+}

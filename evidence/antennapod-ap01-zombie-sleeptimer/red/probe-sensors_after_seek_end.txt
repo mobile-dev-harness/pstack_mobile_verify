@@ -1,0 +1,243 @@
+Captured at: 08:39:16.684
+Sensor Device:
+Total 12 h/w sensors, 12 running 0 disabled clients:
+0x00000000) active-count = 3; sampling_period(ms) = {200.0, 66.7, 66.7}, selected = 66.67 ms; batching_period(ms) = {2000.0, 0.0, 100.0}, selected = 0.00 ms
+Sensor List:
+0000000000) Goldfish 3-axis Accelerometer | The Android Open Source Project | ver: 1 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000050
+	continuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | data-injection, has-additional-info, 
+0x00000001) Goldfish 3-axis Gyroscope | The Android Open Source Project | ver: 1 | type: android.sensor.gyroscope(4) | perm: n/a | flags: 0x00000050
+	continuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | data-injection, has-additional-info, 
+0x00000002) Goldfish 3-axis Magnetic field sensor | The Android Open Source Project | ver: 1 | type: android.sensor.magnetic_field(2) | perm: n/a | flags: 0x00000010
+	continuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | data-injection, 
+0x00000003) Goldfish Orientation sensor | The Android Open Source Project | ver: 1 | type: android.sensor.orientation(3) | perm: n/a | flags: 0x00000010
+	continuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | data-injection, 
+0x00000004) Goldfish Ambient Temperature sensor | The Android Open Source Project | ver: 1 | type: android.sensor.ambient_temperature(13) | perm: n/a | flags: 0x00000012
+	on-change | maxDelay=0us | minDelay=0us | no batching | non-wakeUp | data-injection, 
+0x00000005) Goldfish Proximity sensor | The Android Open Source Project | ver: 1 | type: android.sensor.proximity(8) | perm: n/a | flags: 0x00000013
+	on-change | maxDelay=0us | minDelay=0us | no batching | wakeUp | data-injection, 
+0x00000006) Goldfish Light sensor     | The Android Open Source Project | ver: 1 | type: android.sensor.light(5) | perm: n/a | flags: 0x00000012
+	on-change | maxDelay=0us | minDelay=0us | no batching | non-wakeUp | data-injection, 
+0x00000007) Goldfish Pressure sensor  | The Android Open Source Project | ver: 1 | type: android.sensor.pressure(6) | perm: n/a | flags: 0x00000010
+	continuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | data-injection, 
+0x00000008) Goldfish Humidity sensor  | The Android Open Source Project | ver: 1 | type: android.sensor.relative_humidity(12) | perm: n/a | flags: 0x00000012
+	on-change | maxDelay=0us | minDelay=0us | no batching | non-wakeUp | data-injection, 
+0x00000009) Goldfish 3-axis Magnetic field sensor (uncalibrated) | The Android Open Source Project | ver: 1 | type: android.sensor.magnetic_field_uncalibrated(14) | perm: n/a | flags: 0x00000010
+	continuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | data-injection, 
+0x0000000a) Goldfish 3-axis Gyroscope (uncalibrated) | The Android Open Source Project | ver: 1 | type: android.sensor.gyroscope_uncalibrated(16) | perm: n/a | flags: 0x00000010
+	continuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | data-injection, 
+0x00000011) Goldfish 3-axis Accelerometer Uncalibrated | The Android Open Source Project | ver: 1 | type: android.sensor.accelerometer_uncalibrated(35) | perm: n/a | flags: 0x00000050
+	continuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | data-injection, has-additional-info, 
+0x5f636779) Corrected Gyroscope Sensor | AOSP            | ver: 1 | type: android.sensor.gyroscope(4) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x5f676172) Game Rotation Vector Sensor | AOSP            | ver: 3 | type: android.sensor.game_rotation_vector(15) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x5f676273) Gyroscope Bias (debug)    | AOSP            | ver: 1 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x5f67656f) GeoMag Rotation Vector Sensor | AOSP            | ver: 3 | type: android.sensor.geomagnetic_rotation_vector(20) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x5f677276) Gravity Sensor            | AOSP            | ver: 3 | type: android.sensor.gravity(9) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x5f6c696e) Linear Acceleration Sensor | AOSP            | ver: 3 | type: android.sensor.linear_acceleration(10) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x5f726f76) Rotation Vector Sensor    | AOSP            | ver: 3 | type: android.sensor.rotation_vector(11) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x5f797072) Orientation Sensor        | AOSP            | ver: 1 | type: android.sensor.orientation(3) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+Fusion States:
+9-axis fusion disabled (0 clients), gyro-rate= 200.00Hz, q=< 0.707111, 8.8869e-10, 1.2809e-05, 0.707102 > (1), b=< 1.0722e-15, 8.36786e-16, 1.16729e-15 >
+game fusion(no mag) disabled (0 clients), gyro-rate= 200.00Hz, q=< 0.500174, -0.499832, -0.499817, 0.500177 > (1), b=< 0, 0, 0 >
+geomag fusion (no gyro) disabled (0 clients), gyro-rate= 200.00Hz, q=< 0, 0, 0, 0 > (0), b=< 0, 0, 0 >
+Recent Sensor events:
+Rotation Vector Sensor: last 10 events
+	 1 (ts=192.610280466, wall=08:27:58.621) 0.71, -0.00, 0.00, 0.71, 0.00, 
+	 2 (ts=192.630280466, wall=08:27:58.643) 0.71, -0.00, 0.00, 0.71, 0.00, 
+	 3 (ts=192.650280466, wall=08:27:58.663) 0.71, -0.00, 0.00, 0.71, 0.00, 
+	 4 (ts=192.670280466, wall=08:27:58.681) 0.71, -0.00, 0.00, 0.71, 0.00, 
+	 5 (ts=192.690280466, wall=08:27:58.703) 0.71, -0.00, 0.00, 0.71, 0.00, 
+	 6 (ts=192.710280466, wall=08:27:58.721) 0.71, -0.00, 0.00, 0.71, 0.00, 
+	 7 (ts=338.037673466, wall=08:30:24.048) 0.71, 0.00, 0.00, 0.71, 0.00, 
+	 8 (ts=338.057673466, wall=08:30:24.068) 0.71, -0.00, 0.00, 0.71, 0.00, 
+	 9 (ts=726.939617466, wall=08:36:52.959) 0.71, 0.00, 0.00, 0.71, 0.00, 
+	10 (ts=726.959617466, wall=08:36:52.970) 0.71, 0.00, 0.00, 0.71, 0.00, 
+Goldfish 3-axis Gyroscope (uncalibrated): last 10 events
+	 1 (ts=338.057948408, wall=08:30:24.068) 0.00, 0.00, 0.00, -0.00, 0.00, -0.00, 
+	 2 (ts=726.920485510, wall=08:36:52.931) 0.00, 0.00, 0.00, -0.00, 0.00, 0.00, 
+	 3 (ts=726.925485510, wall=08:36:52.936) 0.00, 0.00, 0.00, -0.00, 0.00, 0.00, 
+	 4 (ts=726.930485510, wall=08:36:52.941) 0.00, 0.00, 0.00, 0.00, -0.00, -0.00, 
+	 5 (ts=726.935485510, wall=08:36:52.946) 0.00, 0.00, 0.00, 0.00, -0.00, -0.00, 
+	 6 (ts=726.940485510, wall=08:36:52.958) 0.00, 0.00, 0.00, -0.00, 0.00, -0.00, 
+	 7 (ts=726.945485510, wall=08:36:52.958) 0.00, 0.00, 0.00, -0.00, 0.00, -0.00, 
+	 8 (ts=726.950485510, wall=08:36:52.961) 0.00, 0.00, 0.00, -0.00, -0.00, 0.00, 
+	 9 (ts=726.955485510, wall=08:36:52.966) 0.00, 0.00, 0.00, -0.00, -0.00, 0.00, 
+	10 (ts=726.960485510, wall=08:36:52.971) 0.00, 0.00, 0.00, -0.00, -0.00, -0.00, 
+Goldfish Pressure sensor: last 10 events
+	 1 (ts=36.110048682, wall=08:25:22.126) 1013.25, 0.00, 0.00, 
+	 2 (ts=36.210048682, wall=08:25:22.227) 1013.25, 0.00, 0.00, 
+	 3 (ts=36.310048682, wall=08:25:22.326) 1013.25, 0.00, 0.00, 
+	 4 (ts=36.410048682, wall=08:25:22.426) 1013.25, 0.00, 0.00, 
+	 5 (ts=36.510048682, wall=08:25:22.526) 1013.25, 0.00, 0.00, 
+	 6 (ts=36.610048682, wall=08:25:22.642) 1013.25, 0.00, 0.00, 
+	 7 (ts=36.710048682, wall=08:25:22.733) 1013.25, 0.00, 0.00, 
+	 8 (ts=36.810048682, wall=08:25:22.826) 1013.25, 0.00, 0.00, 
+	 9 (ts=36.910048682, wall=08:25:22.942) 1013.25, 0.00, 0.00, 
+	10 (ts=37.010048682, wall=08:25:23.027) 1013.25, 0.00, 0.00, 
+Linear Acceleration Sensor: last 10 events
+	 1 (ts=192.630280466, wall=08:27:58.643) -0.00, 0.00, 0.00, 
+	 2 (ts=192.650280466, wall=08:27:58.663) -0.00, 0.00, 0.00, 
+	 3 (ts=192.670280466, wall=08:27:58.681) -0.00, 0.00, 0.00, 
+	 4 (ts=192.690280466, wall=08:27:58.703) -0.00, 0.00, 0.00, 
+	 5 (ts=192.710280466, wall=08:27:58.721) -0.00, 0.00, 0.00, 
+	 6 (ts=192.730280466, wall=08:27:58.744) -0.00, 0.00, 0.00, 
+	 7 (ts=338.037673466, wall=08:30:24.048) -0.00, 0.00, 0.00, 
+	 8 (ts=338.057673466, wall=08:30:24.068) -0.00, 0.00, 0.00, 
+	 9 (ts=726.939617466, wall=08:36:52.959) -0.00, 0.00, 0.00, 
+	10 (ts=726.959617466, wall=08:36:52.970) -0.00, 0.00, 0.00, 
+Goldfish 3-axis Magnetic field sensor: last 10 events
+	 1 (ts=338.005047116, wall=08:30:24.016) 0.00, 9.88, -47.75, 
+	 2 (ts=338.015047116, wall=08:30:24.026) 0.00, 9.88, -47.75, 
+	 3 (ts=338.025047116, wall=08:30:24.036) 0.00, 9.88, -47.75, 
+	 4 (ts=338.035047116, wall=08:30:24.047) 0.00, 9.88, -47.75, 
+	 5 (ts=338.045047116, wall=08:30:24.056) 0.00, 9.88, -47.75, 
+	 6 (ts=338.055047116, wall=08:30:24.066) 0.00, 9.88, -47.75, 
+	 7 (ts=726.927439468, wall=08:36:52.938) 0.00, 9.88, -47.75, 
+	 8 (ts=726.937439468, wall=08:36:52.948) 0.00, 9.88, -47.75, 
+	 9 (ts=726.947439468, wall=08:36:52.958) 0.00, 9.88, -47.75, 
+	10 (ts=726.957439468, wall=08:36:52.968) 0.00, 9.88, -47.75, 
+Goldfish 3-axis Accelerometer: last 50 events
+	 1 (ts=867.366969466, wall=08:39:13.377) 0.00, 9.81, 0.00, 
+	 2 (ts=867.433636466, wall=08:39:13.444) 0.00, 9.81, 0.00, 
+	 3 (ts=867.500303466, wall=08:39:13.511) 0.00, 9.81, 0.00, 
+	 4 (ts=867.566970466, wall=08:39:13.577) 0.00, 9.81, 0.00, 
+	 5 (ts=867.633637466, wall=08:39:13.645) 0.00, 9.81, 0.00, 
+	 6 (ts=867.700304466, wall=08:39:13.713) 0.00, 9.81, 0.00, 
+	 7 (ts=867.766971466, wall=08:39:13.777) 0.00, 9.81, 0.00, 
+	 8 (ts=867.833638466, wall=08:39:13.847) 0.00, 9.81, 0.00, 
+	 9 (ts=867.900305466, wall=08:39:13.911) 0.00, 9.81, 0.00, 
+	10 (ts=867.966972466, wall=08:39:13.978) 0.00, 9.81, 0.00, 
+	11 (ts=868.033639466, wall=08:39:14.044) 0.00, 9.81, 0.00, 
+	12 (ts=868.100306466, wall=08:39:14.115) 0.00, 9.81, 0.00, 
+	13 (ts=868.166973466, wall=08:39:14.179) 0.00, 9.81, 0.00, 
+	14 (ts=868.233640466, wall=08:39:14.249) 0.00, 9.81, 0.00, 
+	15 (ts=868.300307466, wall=08:39:14.313) 0.00, 9.81, 0.00, 
+	16 (ts=868.366974466, wall=08:39:14.378) 0.00, 9.81, 0.00, 
+	17 (ts=868.433641466, wall=08:39:14.445) 0.00, 9.81, 0.00, 
+	18 (ts=868.500308466, wall=08:39:14.516) 0.00, 9.81, 0.00, 
+	19 (ts=868.566975466, wall=08:39:14.577) 0.00, 9.81, 0.00, 
+	20 (ts=868.633642466, wall=08:39:14.649) 0.00, 9.81, 0.00, 
+	21 (ts=868.700309466, wall=08:39:14.716) 0.00, 9.81, 0.00, 
+	22 (ts=868.766976466, wall=08:39:14.780) 0.00, 9.81, 0.00, 
+	23 (ts=868.833643466, wall=08:39:14.845) 0.00, 9.81, 0.00, 
+	24 (ts=868.900310466, wall=08:39:14.911) 0.00, 9.81, 0.00, 
+	25 (ts=868.966977466, wall=08:39:14.981) 0.00, 9.81, 0.00, 
+	26 (ts=869.033644466, wall=08:39:15.049) 0.00, 9.81, 0.00, 
+	27 (ts=869.100311466, wall=08:39:15.116) 0.00, 9.81, 0.00, 
+	28 (ts=869.166978466, wall=08:39:15.180) 0.00, 9.81, 0.00, 
+	29 (ts=869.233645466, wall=08:39:15.248) 0.00, 9.81, 0.00, 
+	30 (ts=869.300312466, wall=08:39:15.312) 0.00, 9.81, 0.00, 
+	31 (ts=869.366979466, wall=08:39:15.381) 0.00, 9.81, 0.00, 
+	32 (ts=869.433646466, wall=08:39:15.445) 0.00, 9.81, 0.00, 
+	33 (ts=869.500313466, wall=08:39:15.516) 0.00, 9.81, 0.00, 
+	34 (ts=869.566980466, wall=08:39:15.578) 0.00, 9.81, 0.00, 
+	35 (ts=869.633647466, wall=08:39:15.647) 0.00, 9.81, 0.00, 
+	36 (ts=869.700314466, wall=08:39:15.714) 0.00, 9.81, 0.00, 
+	37 (ts=869.766981466, wall=08:39:15.779) 0.00, 9.81, 0.00, 
+	38 (ts=869.833648466, wall=08:39:15.844) 0.00, 9.81, 0.00, 
+	39 (ts=869.900315466, wall=08:39:15.915) 0.00, 9.81, 0.00, 
+	40 (ts=869.966982466, wall=08:39:15.978) 0.00, 9.81, 0.00, 
+	41 (ts=870.033649466, wall=08:39:16.046) 0.00, 9.81, 0.00, 
+	42 (ts=870.100316466, wall=08:39:16.114) 0.00, 9.81, 0.00, 
+	43 (ts=870.166983466, wall=08:39:16.181) 0.00, 9.81, 0.00, 
+	44 (ts=870.233650466, wall=08:39:16.246) 0.00, 9.81, 0.00, 
+	45 (ts=870.300317466, wall=08:39:16.311) 0.00, 9.81, 0.00, 
+	46 (ts=870.366984466, wall=08:39:16.377) 0.00, 9.81, 0.00, 
+	47 (ts=870.433651466, wall=08:39:16.445) 0.00, 9.81, 0.00, 
+	48 (ts=870.500318466, wall=08:39:16.511) 0.00, 9.81, 0.00, 
+	49 (ts=870.566985466, wall=08:39:16.578) 0.00, 9.81, 0.00, 
+	50 (ts=870.633652466, wall=08:39:16.644) 0.00, 9.81, 0.00, 
+Active sensors:
+Goldfish 3-axis Accelerometer (handle=0x00000000, connections=3)
+Socket Buffer size = 39 events
+WakeLock Status: not held 
+Mode : NORMAL
+Sensor Privacy: disabled
+3 active connections
+Connection Number: 0 
+	Operating Mode: NORMAL
+	 com.android.server.power.FaceDownDetector | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 984
+	 Goldfish 3-axis Accelerometer 0x00000000 | status: active | pending flush events 0 
+Connection Number: 1 
+	Operating Mode: NORMAL
+	 de.danoeh.antennapod.playback.service.internal.ShakeListener | WakeLockRefCount 0 | uid 10207 | cache size 0 | max cache size 0
+	 Goldfish 3-axis Accelerometer 0x00000000 | status: active | pending flush events 0 
+Connection Number: 2 
+	Operating Mode: NORMAL
+	 com.android.server.wm.WindowOrientationListener$AccelSensorJudge | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 984
+	 Goldfish 3-axis Accelerometer 0x00000000 | status: active | pending flush events 0 
+0 direct connections
+Previous Registrations:
+08:39:10 + 0x00000000 pid= 7435 uid=10207 package=de.danoeh.antennapod.playback.service.internal.ShakeListener samplingPeriod=66667us batchingPeriod=0us
+08:37:45 + 0x00000000 pid= 7042 uid=10207 package=de.danoeh.antennapod.playback.service.internal.ShakeListener samplingPeriod=66667us batchingPeriod=0us
+08:36:56 - 0x00000000 pid= 1279 uid=10144 package=com.google.android.location.collectionlib.SensorScanner
+08:36:52 - 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:36:52 - 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:36:52 + 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:36:52 + 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:36:52 + 0x00000000 pid= 1279 uid=10144 package=com.google.android.location.collectionlib.SensorScanner samplingPeriod=20000us batchingPeriod=0us
+08:30:24 - 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:30:24 - 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:30:24 + 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:30:24 + 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:27:58 - 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:27:58 - 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:27:58 + 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:27:58 + 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:26:01 - 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:26:01 - 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:26:01 + 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:26:01 + 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:25:57 - 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:25:57 - 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:25:57 + 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:25:57 + 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:25:47 - 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:25:47 - 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:25:47 + 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:25:47 + 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:25:47 - 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:25:47 - 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:25:47 + 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:25:47 + 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:25:45 - 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:25:45 - 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:25:45 - 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:25:45 - 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:25:44 + 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:25:44 + 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:25:44 + 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:25:44 + 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:25:44 - 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:25:44 - 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:25:43 + 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:25:43 + 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:25:42 - 0x00000000 pid= 1279 uid=10144 package=com.google.android.location.collectionlib.SensorScanner
+08:25:41 - 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:25:41 - 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:25:39 + 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:25:39 + 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:25:38 + 0x00000000 pid= 1279 uid=10144 package=com.google.android.location.collectionlib.SensorScanner samplingPeriod=20000us batchingPeriod=0us
+08:25:37 - 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:25:37 - 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:25:35 + 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:25:35 + 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:25:33 - 0x00000000 pid= 1279 uid=10144 package=com.google.android.location.collectionlib.SensorScanner
+08:25:29 + 0x00000000 pid= 1279 uid=10144 package=com.google.android.location.collectionlib.SensorScanner samplingPeriod=20000us batchingPeriod=0us
+08:25:25 - 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:25:25 - 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b
+08:25:24 - 0x00000000 pid= 1279 uid=10144 package=com.google.android.location.collectionlib.SensorScanner
+08:25:23 - 0x00000007 pid= 1279 uid=10144 package=com.google.android.location.fused.PressureProvider
+08:25:21 + 0x5f726f76 pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:25:21 + 0x5f6c696e pid= 2291 uid=10144 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+08:25:21 + 0x00000007 pid= 1279 uid=10144 package=com.google.android.location.fused.PressureProvider samplingPeriod=100000us batchingPeriod=0us
+08:25:20 + 0x00000000 pid= 1279 uid=10144 package=com.google.android.location.collectionlib.SensorScanner samplingPeriod=20000us batchingPeriod=0us
+08:25:06 + 0x00000000 pid=  572 uid= 1000 package=com.android.server.wm.WindowOrientationListener$AccelSensorJudge samplingPeriod=66667us batchingPeriod=100000us
+08:25:04 + 0x00000000 pid=  572 uid= 1000 package=com.android.server.power.FaceDownDetector samplingPeriod=200000us batchingPeriod=2000000us

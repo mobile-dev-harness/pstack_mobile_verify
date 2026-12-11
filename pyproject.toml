@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pstack-mobile-verify"
+version = "0.1.0"
+description = "Agent-oriented mobile verification harness translating pstack findings into real Android/iOS emulator RED->GREEN reproductions with MadeAgents/mobile-use and deterministic system probes."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+  "pyyaml>=6.0",
+  "uiautomator2>=3.0",
+]
+
+[project.optional-dependencies]
+mobile-use = [
+  "mobile-use @ git+https://github.com/MadeAgents/mobile-use.git",
+]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+pmv = "pmv.cli:main"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pmv"]

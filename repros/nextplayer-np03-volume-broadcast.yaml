@@ -1,0 +1,90 @@
+id: nextplayer-np03-volume-broadcast
+title: "Next Player NP-03: VolumeState BroadcastReceiver stays bound to stale player==null instance"
+pstack_ref: "https://mobile-dev-harness.github.io/pstack_mobile_landing/?repo=nextplayer#cases"
+
+app:
+  repo: "anilbeesetti/nextplayer"
+  package: "dev.anilbeesetti.nextplayer.debug"
+  activity: "dev.anilbeesetti.nextplayer.feature.player.PlayerActivity"
+  red_ref: "origin/main (17354e9)"
+  green_ref: "fix/volume-state-receiver-lifecycle (fd98ec5)"
+  protected_bug_files:
+    - "feature/player/src/main/java/dev/anilbeesetti/nextplayer/feature/player/state/VolumeState.kt"
+
+device:
+  platform: android
+  recommended_avd: "pmv_api35_phone"
+  system_image: "system-images;android-35;google_apis;arm64-v8a"
+  mocks_used:
+    - "cmd media_session volume --stream 3 --set 3 -> 14 (android.media.VOLUME_CHANGED_ACTION broadcast)"
+
+seeding:
+  tier: 1
+  description: "Set STREAM_MUSIC to 3/15 (20%), launch PlayerActivity with synthesized MP4, wait for auto-hide, trigger volume gesture overlay and immediately jump system volume to 14/15 (93%) via AudioManager broadcast; zero app code edits."
+
+steps:
+  - action: shell
+    args: ["settings", "put", "secure", "immersive_mode_confirmations", "confirmed"]
+    check: false
+  - action: clear_app_data
+  - action: grant_permissions
+    permissions:
+      - "android.permission.READ_MEDIA_VIDEO"
+      - "MANAGE_EXTERNAL_STORAGE"
+  - action: push_file
+    local: "{FIXTURE_DIR}/pmv_sample.mp4"
+    remote: "/sdcard/Movies/pmv_sample.mp4"
+  - action: shell
+    args: ["cmd", "media_session", "volume", "--stream", "3", "--set", "3"]
+    check: false
+  - action: sleep
+    seconds: 0.3
+  - action: shell
+    args:
+      - "am"
+      - "start"
+      - "-n"
+      - "dev.anilbeesetti.nextplayer.debug/dev.anilbeesetti.nextplayer.feature.player.PlayerActivity"
+      - "-a"
+      - "android.intent.action.VIEW"
+      - "-d"
+      - "file:///sdcard/Movies/pmv_sample.mp4"
+      - "-t"
+      - "video/mp4"
+  - action: sleep
+    seconds: 5.5
+  - action: probe_ui
+    text: "warmup"
+    save_as: "u2_warmup"
+  - action: shell
+    args: ["input swipe 1800 650 1800 500 120 && cmd media_session volume --stream 3 --set 14"]
+    check: false
+  - action: sleep
+    seconds: 0.15
+  - action: probe_ui
+    text: "93"
+    save_as: "volume_overlay_after_broadcast"
+  - action: screenshot
+    name: "01-volume-overlay-after-broadcast.png"
+  - action: probe_audio
+    save_as: "audio_stream_after_broadcast"
+
+assertions:
+  red:
+    - probe: "volume_overlay_after_broadcast"
+      field: "found"
+      op: "=="
+      value: false
+    - probe: "volume_overlay_after_broadcast"
+      field: "texts_csv"
+      op: "contains"
+      value: "20"
+  green:
+    - probe: "volume_overlay_after_broadcast"
+      field: "found"
+      op: "=="
+      value: true
+    - probe: "volume_overlay_after_broadcast"
+      field: "texts_csv"
+      op: "contains"
+      value: "93"

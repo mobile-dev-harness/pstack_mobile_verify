@@ -1,0 +1,367 @@
+{
+  "case_id": "antennapod-ap03-shake-leak",
+  "phase": "red",
+  "driver": "madeagents-mobile-use-env",
+  "serial": "emulator-5554",
+  "timestamp_utc": "2026-12-11T16:41:20.570091+00:00",
+  "passed": true,
+  "assertions": [
+    {
+      "probe": "sensors_expiring",
+      "field": "active_count",
+      "op": ">=",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "probe": "sensors_after_shake_reset",
+      "field": "active_count",
+      "op": ">=",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    }
+  ],
+  "probes": {
+    "sensors_expiring": {
+      "active_count": 1,
+      "active_connections": [
+        "de.danoeh.antennapod.playback.service.internal.ShakeListener | WakeLockRefCount 0 | uid 10207 | cache size 0 | max cache size 0"
+      ],
+      "matching_lines": [
+        "de.danoeh.antennapod.playback.service.internal.ShakeListener | WakeLockRefCount 0 | uid 10207 | cache size 0 | max cache size 0",
+        "08:41:13 + 0x00000000 pid= 8206 uid=10207 package=de.danoeh.antennapod.playback.service.internal.ShakeListener samplingPeriod=66667us batchingPeriod=0us",
+        "08:39:10 + 0x00000000 pid= 7435 uid=10207 package=de.danoeh.antennapod.playback.service.internal.ShakeListener samplingPeriod=66667us batchingPeriod=0us",
+        "08:37:45 + 0x00000000 pid= 7042 uid=10207 package=de.danoeh.antennapod.playback.service.internal.ShakeListener samplingPeriod=66667us batchingPeriod=0us"
+      ]
+    },
+    "sensors_after_shake_reset": {
+      "active_count": 1,
+      "active_connections": [
+        "de.danoeh.antennapod.playback.service.internal.ShakeListener | WakeLockRefCount 0 | uid 10207 | cache size 0 | max cache size 0"
+      ],
+      "matching_lines": [
+        "de.danoeh.antennapod.playback.service.internal.ShakeListener | WakeLockRefCount 0 | uid 10207 | cache size 0 | max cache size 0",
+        "08:41:13 + 0x00000000 pid= 8206 uid=10207 package=de.danoeh.antennapod.playback.service.internal.ShakeListener samplingPeriod=66667us batchingPeriod=0us",
+        "08:39:10 + 0x00000000 pid= 7435 uid=10207 package=de.danoeh.antennapod.playback.service.internal.ShakeListener samplingPeriod=66667us batchingPeriod=0us",
+        "08:37:45 + 0x00000000 pid= 7042 uid=10207 package=de.danoeh.antennapod.playback.service.internal.ShakeListener samplingPeriod=66667us batchingPeriod=0us"
+      ]
+    },
+    "shake_logcat": {
+      "matched_count": 26,
+      "sample": [
+        "12-11 08:41:07.553  8206  8206 D ClockSleepTimer: playback position updated",
+        "12-11 08:41:08.552  8206  8206 D ClockSleepTimer: playback position updated",
+        "12-11 08:41:09.553  8206  8206 D ClockSleepTimer: playback position updated",
+        "12-11 08:41:10.553  8206  8206 D ClockSleepTimer: playback position updated",
+        "12-11 08:41:11.553  8206  8206 D ClockSleepTimer: playback position updated",
+        "12-11 08:41:12.554  8206  8206 D ClockSleepTimer: playback position updated",
+        "12-11 08:41:13.553  8206  8206 D ClockSleepTimer: playback position updated",
+        "12-11 08:41:13.553  8206  8206 D ClockSleepTimer: Sleep timer is about to expire",
+        "12-11 08:41:14.553  8206  8206 D ClockSleepTimer: playback position updated",
+        "12-11 08:41:14.553  8206  8206 D ClockSleepTimer: Sleep timer is about to expire"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "index": 1,
+      "action": "clear_app_data",
+      "package": "de.danoeh.antennapod.debug"
+    },
+    {
+      "index": 2,
+      "action": "grant_permissions",
+      "granted": [
+        "android.permission.POST_NOTIFICATIONS"
+      ]
+    },
+    {
+      "index": 3,
+      "action": "start_rss_server",
+      "port": 18081
+    },
+    {
+      "index": 4,
+      "action": "shell",
+      "output": "Starting: Intent { act=android.intent.action.VIEW dat=http://127.0.0.1:18081/... typ=application/rss+xml pkg=de.danoeh.antennapod.debug }"
+    },
+    {
+      "index": 5,
+      "action": "tap_selector",
+      "tapped": {
+        "text": "Subscribe",
+        "content_desc": "",
+        "resource_id": "de.danoeh.antennapod.debug:id/butSubscribe",
+        "class_name": "android.widget.Button",
+        "clickable": true,
+        "enabled": true,
+        "bounds": [
+          431,
+          716,
+          725,
+          842
+        ],
+        "center": [
+          578,
+          779
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "action": "sleep"
+    },
+    {
+      "index": 7,
+      "action": "tap_selector",
+      "tapped": {
+        "text": "PMV Test Episode 1",
+        "content_desc": "",
+        "resource_id": "de.danoeh.antennapod.debug:id/txtvTitle",
+        "class_name": "android.widget.TextView",
+        "clickable": false,
+        "enabled": true,
+        "bounds": [
+          232,
+          1019,
+          631,
+          1076
+        ],
+        "center": [
+          431,
+          1047
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "action": "sleep"
+    },
+    {
+      "index": 9,
+      "action": "tap_selector",
+      "tapped": {
+        "text": "",
+        "content_desc": "",
+        "resource_id": "de.danoeh.antennapod.debug:id/butAction1",
+        "class_name": "android.widget.LinearLayout",
+        "clickable": true,
+        "enabled": true,
+        "bounds": [
+          42,
+          455,
+          540,
+          582
+        ],
+        "center": [
+          291,
+          518
+        ]
+      }
+    },
+    {
+      "index": 10,
+      "action": "sleep"
+    },
+    {
+      "index": 11,
+      "action": "tap_selector",
+      "tapped": {
+        "text": "",
+        "content_desc": "",
+        "resource_id": "de.danoeh.antennapod.debug:id/fragmentLayout",
+        "class_name": "android.widget.LinearLayout",
+        "clickable": true,
+        "enabled": true,
+        "bounds": [
+          0,
+          2001,
+          1080,
+          2169
+        ],
+        "center": [
+          540,
+          2085
+        ]
+      }
+    },
+    {
+      "index": 12,
+      "action": "sleep"
+    },
+    {
+      "index": 13,
+      "action": "tap_selector",
+      "tapped": {
+        "text": "",
+        "content_desc": "Set sleep timer",
+        "resource_id": "de.danoeh.antennapod.debug:id/set_sleeptimer_item",
+        "class_name": "android.widget.Button",
+        "clickable": true,
+        "enabled": true,
+        "bounds": [
+          721,
+          148,
+          848,
+          274
+        ],
+        "center": [
+          784,
+          211
+        ]
+      }
+    },
+    {
+      "index": 14,
+      "action": "sleep"
+    },
+    {
+      "index": 15,
+      "action": "tap_selector",
+      "tapped": {
+        "text": "15",
+        "content_desc": "",
+        "resource_id": "de.danoeh.antennapod.debug:id/timeEditText",
+        "class_name": "android.widget.EditText",
+        "clickable": true,
+        "enabled": true,
+        "bounds": [
+          63,
+          1631,
+          679,
+          1749
+        ],
+        "center": [
+          371,
+          1690
+        ],
+        "tap_point": [
+          617,
+          1690
+        ]
+      }
+    },
+    {
+      "index": 16,
+      "action": "keyevent"
+    },
+    {
+      "index": 17,
+      "action": "keyevent"
+    },
+    {
+      "index": 18,
+      "action": "keyevent"
+    },
+    {
+      "index": 19,
+      "action": "type_text"
+    },
+    {
+      "index": 20,
+      "action": "sleep"
+    },
+    {
+      "index": 21,
+      "action": "tap_selector",
+      "tapped": {
+        "text": "Set sleep timer",
+        "content_desc": "",
+        "resource_id": "de.danoeh.antennapod.debug:id/setSleeptimerButton",
+        "class_name": "android.widget.Button",
+        "clickable": true,
+        "enabled": true,
+        "bounds": [
+          42,
+          1066,
+          1038,
+          1192
+        ],
+        "center": [
+          540,
+          1129
+        ]
+      }
+    },
+    {
+      "index": 22,
+      "action": "sleep"
+    },
+    {
+      "index": 23,
+      "action": "probe_sensors",
+      "probe": {
+        "active_count": 1,
+        "active_connections": [
+          "de.danoeh.antennapod.playback.service.internal.ShakeListener | WakeLockRefCount 0 | uid 10207 | cache size 0 | max cache size 0"
+        ],
+        "matching_lines": [
+          "de.danoeh.antennapod.playback.service.internal.ShakeListener | WakeLockRefCount 0 | uid 10207 | cache size 0 | max cache size 0",
+          "08:41:13 + 0x00000000 pid= 8206 uid=10207 package=de.danoeh.antennapod.playback.service.internal.ShakeListener samplingPeriod=66667us batchingPeriod=0us",
+          "08:39:10 + 0x00000000 pid= 7435 uid=10207 package=de.danoeh.antennapod.playback.service.internal.ShakeListener samplingPeriod=66667us batchingPeriod=0us",
+          "08:37:45 + 0x00000000 pid= 7042 uid=10207 package=de.danoeh.antennapod.playback.service.internal.ShakeListener samplingPeriod=66667us batchingPeriod=0us"
+        ]
+      }
+    },
+    {
+      "index": 24,
+      "action": "screenshot",
+      "screenshot": "evidence/antennapod-ap03-shake-leak/red/01-expiring-sensor-active.png"
+    },
+    {
+      "index": 25,
+      "action": "mock_shake",
+      "result": {
+        "serial": "emulator-5554",
+        "cycles": 5,
+        "peak_g": 30.0
+      }
+    },
+    {
+      "index": 26,
+      "action": "sleep"
+    },
+    {
+      "index": 27,
+      "action": "probe_sensors",
+      "probe": {
+        "active_count": 1,
+        "active_connections": [
+          "de.danoeh.antennapod.playback.service.internal.ShakeListener | WakeLockRefCount 0 | uid 10207 | cache size 0 | max cache size 0"
+        ],
+        "matching_lines": [
+          "de.danoeh.antennapod.playback.service.internal.ShakeListener | WakeLockRefCount 0 | uid 10207 | cache size 0 | max cache size 0",
+          "08:41:13 + 0x00000000 pid= 8206 uid=10207 package=de.danoeh.antennapod.playback.service.internal.ShakeListener samplingPeriod=66667us batchingPeriod=0us",
+          "08:39:10 + 0x00000000 pid= 7435 uid=10207 package=de.danoeh.antennapod.playback.service.internal.ShakeListener samplingPeriod=66667us batchingPeriod=0us",
+          "08:37:45 + 0x00000000 pid= 7042 uid=10207 package=de.danoeh.antennapod.playback.service.internal.ShakeListener samplingPeriod=66667us batchingPeriod=0us"
+        ]
+      }
+    },
+    {
+      "index": 28,
+      "action": "probe_logcat",
+      "probe": {
+        "matched_count": 26,
+        "sample": [
+          "12-11 08:41:07.553  8206  8206 D ClockSleepTimer: playback position updated",
+          "12-11 08:41:08.552  8206  8206 D ClockSleepTimer: playback position updated",
+          "12-11 08:41:09.553  8206  8206 D ClockSleepTimer: playback position updated",
+          "12-11 08:41:10.553  8206  8206 D ClockSleepTimer: playback position updated",
+          "12-11 08:41:11.553  8206  8206 D ClockSleepTimer: playback position updated",
+          "12-11 08:41:12.554  8206  8206 D ClockSleepTimer: playback position updated",
+          "12-11 08:41:13.553  8206  8206 D ClockSleepTimer: playback position updated",
+          "12-11 08:41:13.553  8206  8206 D ClockSleepTimer: Sleep timer is about to expire",
+          "12-11 08:41:14.553  8206  8206 D ClockSleepTimer: playback position updated",
+          "12-11 08:41:14.553  8206  8206 D ClockSleepTimer: Sleep timer is about to expire"
+        ]
+      }
+    },
+    {
+      "index": 29,
+      "action": "screenshot",
+      "screenshot": "evidence/antennapod-ap03-shake-leak/red/02-after-shake-reset.png"
+    }
+  ]
+}

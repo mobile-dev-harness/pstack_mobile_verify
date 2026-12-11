@@ -1,0 +1,94 @@
+id: nextplayer-np01-controls-autohide
+title: "Next Player NP-01 (Issue #2180): Controls never auto-hide when returning to already-playing background video"
+pstack_ref: "https://mobile-dev-harness.github.io/pstack_mobile_landing/?repo=nextplayer#cases"
+upstream_issue: "https://github.com/anilbeesetti/nextplayer/issues/2180"
+
+app:
+  repo: "anilbeesetti/nextplayer"
+  package: "dev.anilbeesetti.nextplayer.debug"
+  activity: "dev.anilbeesetti.nextplayer.feature.player.PlayerActivity"
+  red_ref: "origin/main (17354e9)"
+  green_ref: "fix/controls-auto-hide-on-resume (07e1a6f)"
+  protected_bug_files:
+    - "feature/player/src/main/java/dev/anilbeesetti/nextplayer/feature/player/state/ControlsVisibilityState.kt"
+
+device:
+  platform: android
+  recommended_avd: "pmv_api35_phone"
+  system_image: "system-images;android-35;google_apis;arm64-v8a"
+
+seeding:
+  tier: 1
+  description: "Push synthesized 90s MP4 fixture to /sdcard/Movies/pmv_sample.mp4 and launch PlayerActivity via VIEW intent with `--ez sticky true` (background playback enabled) and PiP appop disabled; zero app code edits."
+
+steps:
+  - action: shell
+    args: ["settings", "put", "secure", "immersive_mode_confirmations", "confirmed"]
+    check: false
+  - action: clear_app_data
+  - action: grant_permissions
+    permissions:
+      - "android.permission.READ_MEDIA_VIDEO"
+      - "android.permission.POST_NOTIFICATIONS"
+      - "MANAGE_EXTERNAL_STORAGE"
+  - action: shell
+    args: ["appops", "set", "dev.anilbeesetti.nextplayer.debug", "PICTURE_IN_PICTURE", "ignore"]
+    check: false
+  - action: push_file
+    local: "{FIXTURE_DIR}/pmv_sample.mp4"
+    remote: "/sdcard/Movies/pmv_sample.mp4"
+  - action: shell
+    args:
+      - "am"
+      - "start"
+      - "-n"
+      - "dev.anilbeesetti.nextplayer.debug/dev.anilbeesetti.nextplayer.feature.player.PlayerActivity"
+      - "-a"
+      - "android.intent.action.VIEW"
+      - "-d"
+      - "file:///sdcard/Movies/pmv_sample.mp4"
+      - "-t"
+      - "video/mp4"
+      - "--ez"
+      - "sticky"
+      - "true"
+  - action: sleep
+    seconds: 3.0
+  - action: mock_bg_resume
+    package: "dev.anilbeesetti.nextplayer.debug"
+    activity: "dev.anilbeesetti.nextplayer.feature.player.PlayerActivity"
+    pause_sec: 2.0
+  - action: sleep
+    seconds: 0.5
+  - action: probe_ui
+    content_desc: "Play/Pause"
+    save_as: "controls_on_resume"
+  - action: screenshot
+    name: "01-resumed-immediate.png"
+  - action: sleep
+    seconds: 6.5
+  - action: probe_ui
+    content_desc: "Play/Pause"
+    save_as: "controls_after_autohide_wait"
+  - action: screenshot
+    name: "02-after-autohide-window.png"
+
+assertions:
+  red:
+    - probe: "controls_on_resume"
+      field: "found"
+      op: "=="
+      value: true
+    - probe: "controls_after_autohide_wait"
+      field: "found"
+      op: "=="
+      value: true
+  green:
+    - probe: "controls_on_resume"
+      field: "found"
+      op: "=="
+      value: true
+    - probe: "controls_after_autohide_wait"
+      field: "found"
+      op: "=="
+      value: false

@@ -1,0 +1,524 @@
+{
+  "case_id": "nextplayer-np06-webdav-encoding",
+  "phase": "green",
+  "driver": "madeagents-mobile-use-env",
+  "serial": "emulator-5554",
+  "timestamp_utc": "2026-12-11T16:49:36.861511+00:00",
+  "passed": true,
+  "assertions": [
+    {
+      "probe": "episode_visible",
+      "field": "found",
+      "op": "==",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "probe": "webdav_requests",
+      "field": "has_404",
+      "op": "==",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "probe": "webdav_requests",
+      "field": "has_dir_match",
+      "op": "==",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "probe": "webdav_requests",
+      "field": "has_file_match",
+      "op": "==",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    }
+  ],
+  "probes": {
+    "episode_visible": {
+      "found": true,
+      "node": {
+        "text": "Episode #01?.mp4",
+        "content_desc": "",
+        "resource_id": "",
+        "class_name": "android.widget.TextView",
+        "clickable": false,
+        "enabled": true,
+        "bounds": [
+          300,
+          493,
+          661,
+          556
+        ],
+        "center": [
+          480,
+          524
+        ]
+      },
+      "total_nodes": 57
+    },
+    "webdav_requests": {
+      "total_requests": 8,
+      "status_404_count": 0,
+      "status_207_count": 5,
+      "status_media_ok_count": 3,
+      "has_404": false,
+      "has_dir_match": true,
+      "has_file_match": true,
+      "requests": [
+        {
+          "method": "PROPFIND",
+          "raw_path": "/",
+          "decoded_path": "/",
+          "status": 207,
+          "note": "root"
+        },
+        {
+          "method": "PROPFIND",
+          "raw_path": "/",
+          "decoded_path": "/",
+          "status": 207,
+          "note": "root"
+        },
+        {
+          "method": "PROPFIND",
+          "raw_path": "/Season%20%231%20%5B100%25%5D/",
+          "decoded_path": "/Season #1 [100%]/",
+          "status": 207,
+          "note": "dir-match"
+        },
+        {
+          "method": "PROPFIND",
+          "raw_path": "/Season%20%231%20%5B100%25%5D/Episode%20%2301%3F.mp4",
+          "decoded_path": "/Season #1 [100%]/Episode #01?.mp4",
+          "status": 207,
+          "note": "file-stat-match"
+        },
+        {
+          "method": "GET",
+          "raw_path": "/Season%20%231%20%5B100%25%5D/Episode%20%2301%3F.mp4",
+          "decoded_path": "/Season #1 [100%]/Episode #01?.mp4",
+          "status": 200,
+          "note": "file-match"
+        },
+        {
+          "method": "GET",
+          "raw_path": "/Season%20%231%20%5B100%25%5D/Episode%20%2301%3F.mp4",
+          "decoded_path": "/Season #1 [100%]/Episode #01?.mp4",
+          "status": 206,
+          "note": "file-match"
+        },
+        {
+          "method": "PROPFIND",
+          "raw_path": "/Season%20%231%20%5B100%25%5D/Episode%20%2301%3F.mp4",
+          "decoded_path": "/Season #1 [100%]/Episode #01?.mp4",
+          "status": 207,
+          "note": "file-stat-match"
+        },
+        {
+          "method": "GET",
+          "raw_path": "/Season%20%231%20%5B100%25%5D/Episode%20%2301%3F.mp4",
+          "decoded_path": "/Season #1 [100%]/Episode #01?.mp4",
+          "status": 206,
+          "note": "file-match"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "index": 1,
+      "action": "clear_app_data",
+      "package": "dev.anilbeesetti.nextplayer.debug"
+    },
+    {
+      "index": 2,
+      "action": "grant_permissions",
+      "granted": [
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.POST_NOTIFICATIONS",
+        "MANAGE_EXTERNAL_STORAGE"
+      ]
+    },
+    {
+      "index": 3,
+      "action": "start_webdav_server",
+      "port": 18080
+    },
+    {
+      "index": 4,
+      "action": "open_app"
+    },
+    {
+      "index": 5,
+      "action": "sleep"
+    },
+    {
+      "index": 6,
+      "action": "tap_selector",
+      "tapped": {
+        "text": "",
+        "content_desc": "Network",
+        "resource_id": "",
+        "class_name": "android.view.View",
+        "clickable": false,
+        "enabled": true,
+        "bounds": [
+          495,
+          2199,
+          558,
+          2262
+        ],
+        "center": [
+          526,
+          2230
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "action": "sleep"
+    },
+    {
+      "index": 8,
+      "action": "tap"
+    },
+    {
+      "index": 9,
+      "action": "sleep"
+    },
+    {
+      "index": 10,
+      "action": "tap_selector",
+      "tapped": {
+        "text": "WEBDAV",
+        "content_desc": "",
+        "resource_id": "",
+        "class_name": "android.widget.TextView",
+        "clickable": false,
+        "enabled": true,
+        "bounds": [
+          790,
+          450,
+          937,
+          503
+        ],
+        "center": [
+          863,
+          476
+        ]
+      }
+    },
+    {
+      "index": 11,
+      "action": "sleep"
+    },
+    {
+      "index": 12,
+      "action": "tap_selector",
+      "tapped": {
+        "text": "Name",
+        "content_desc": "",
+        "resource_id": "",
+        "class_name": "android.widget.TextView",
+        "clickable": false,
+        "enabled": true,
+        "bounds": [
+          95,
+          634,
+          212,
+          697
+        ],
+        "center": [
+          153,
+          665
+        ]
+      }
+    },
+    {
+      "index": 13,
+      "action": "type_text"
+    },
+    {
+      "index": 14,
+      "action": "tap_selector",
+      "tapped": {
+        "text": "Host",
+        "content_desc": "",
+        "resource_id": "",
+        "class_name": "android.widget.TextView",
+        "clickable": false,
+        "enabled": true,
+        "bounds": [
+          95,
+          834,
+          190,
+          897
+        ],
+        "center": [
+          142,
+          865
+        ]
+      }
+    },
+    {
+      "index": 15,
+      "action": "type_text"
+    },
+    {
+      "index": 16,
+      "action": "tap_selector",
+      "tapped": {
+        "text": "Port (default 80)",
+        "content_desc": "",
+        "resource_id": "",
+        "class_name": "android.widget.TextView",
+        "clickable": false,
+        "enabled": true,
+        "bounds": [
+          95,
+          1034,
+          425,
+          1097
+        ],
+        "center": [
+          260,
+          1065
+        ]
+      }
+    },
+    {
+      "index": 17,
+      "action": "type_text"
+    },
+    {
+      "index": 18,
+      "action": "keyevent"
+    },
+    {
+      "index": 19,
+      "action": "sleep"
+    },
+    {
+      "index": 20,
+      "action": "tap_selector",
+      "tapped": {
+        "text": "Test & Save",
+        "content_desc": "",
+        "resource_id": "",
+        "class_name": "android.widget.TextView",
+        "clickable": false,
+        "enabled": true,
+        "bounds": [
+          444,
+          2009,
+          637,
+          2062
+        ],
+        "center": [
+          540,
+          2035
+        ]
+      }
+    },
+    {
+      "index": 21,
+      "action": "sleep"
+    },
+    {
+      "index": 22,
+      "action": "tap_selector",
+      "tapped": {
+        "text": "PMVWebDAV",
+        "content_desc": "",
+        "resource_id": "",
+        "class_name": "android.widget.TextView",
+        "clickable": false,
+        "enabled": true,
+        "bounds": [
+          242,
+          928,
+          502,
+          991
+        ],
+        "center": [
+          372,
+          959
+        ]
+      }
+    },
+    {
+      "index": 23,
+      "action": "sleep"
+    },
+    {
+      "index": 24,
+      "action": "screenshot",
+      "screenshot": "evidence/nextplayer-np06-webdav-encoding/green/01-webdav-root-listing.png"
+    },
+    {
+      "index": 25,
+      "action": "tap_selector",
+      "tapped": {
+        "text": "Season #1 [100%]",
+        "content_desc": "",
+        "resource_id": "",
+        "class_name": "android.widget.TextView",
+        "clickable": false,
+        "enabled": true,
+        "bounds": [
+          305,
+          524,
+          648,
+          587
+        ],
+        "center": [
+          476,
+          555
+        ]
+      }
+    },
+    {
+      "index": 26,
+      "action": "sleep"
+    },
+    {
+      "index": 27,
+      "action": "screenshot",
+      "screenshot": "evidence/nextplayer-np06-webdav-encoding/green/02-browse-reserved-dir.png"
+    },
+    {
+      "index": 28,
+      "action": "probe_ui",
+      "probe": {
+        "found": true,
+        "node": {
+          "text": "Episode #01?.mp4",
+          "content_desc": "",
+          "resource_id": "",
+          "class_name": "android.widget.TextView",
+          "clickable": false,
+          "enabled": true,
+          "bounds": [
+            300,
+            493,
+            661,
+            556
+          ],
+          "center": [
+            480,
+            524
+          ]
+        },
+        "total_nodes": 57
+      }
+    },
+    {
+      "index": 29,
+      "action": "tap_selector_optional",
+      "tapped": {
+        "text": "Episode #01?.mp4",
+        "content_desc": "",
+        "resource_id": "",
+        "class_name": "android.widget.TextView",
+        "clickable": false,
+        "enabled": true,
+        "bounds": [
+          300,
+          493,
+          661,
+          556
+        ],
+        "center": [
+          480,
+          524
+        ]
+      }
+    },
+    {
+      "index": 30,
+      "action": "sleep"
+    },
+    {
+      "index": 31,
+      "action": "screenshot",
+      "screenshot": "evidence/nextplayer-np06-webdav-encoding/green/03-after-open-reserved-file.png"
+    },
+    {
+      "index": 32,
+      "action": "probe_mock_server",
+      "probe": {
+        "total_requests": 8,
+        "status_404_count": 0,
+        "status_207_count": 5,
+        "status_media_ok_count": 3,
+        "has_404": false,
+        "has_dir_match": true,
+        "has_file_match": true,
+        "requests": [
+          {
+            "method": "PROPFIND",
+            "raw_path": "/",
+            "decoded_path": "/",
+            "status": 207,
+            "note": "root"
+          },
+          {
+            "method": "PROPFIND",
+            "raw_path": "/",
+            "decoded_path": "/",
+            "status": 207,
+            "note": "root"
+          },
+          {
+            "method": "PROPFIND",
+            "raw_path": "/Season%20%231%20%5B100%25%5D/",
+            "decoded_path": "/Season #1 [100%]/",
+            "status": 207,
+            "note": "dir-match"
+          },
+          {
+            "method": "PROPFIND",
+            "raw_path": "/Season%20%231%20%5B100%25%5D/Episode%20%2301%3F.mp4",
+            "decoded_path": "/Season #1 [100%]/Episode #01?.mp4",
+            "status": 207,
+            "note": "file-stat-match"
+          },
+          {
+            "method": "GET",
+            "raw_path": "/Season%20%231%20%5B100%25%5D/Episode%20%2301%3F.mp4",
+            "decoded_path": "/Season #1 [100%]/Episode #01?.mp4",
+            "status": 200,
+            "note": "file-match"
+          },
+          {
+            "method": "GET",
+            "raw_path": "/Season%20%231%20%5B100%25%5D/Episode%20%2301%3F.mp4",
+            "decoded_path": "/Season #1 [100%]/Episode #01?.mp4",
+            "status": 206,
+            "note": "file-match"
+          },
+          {
+            "method": "PROPFIND",
+            "raw_path": "/Season%20%231%20%5B100%25%5D/Episode%20%2301%3F.mp4",
+            "decoded_path": "/Season #1 [100%]/Episode #01?.mp4",
+            "status": 207,
+            "note": "file-stat-match"
+          },
+          {
+            "method": "GET",
+            "raw_path": "/Season%20%231%20%5B100%25%5D/Episode%20%2301%3F.mp4",
+            "decoded_path": "/Season #1 [100%]/Episode #01?.mp4",
+            "status": 206,
+            "note": "file-match"
+          }
+        ]
+      }
+    }
+  ]
+}

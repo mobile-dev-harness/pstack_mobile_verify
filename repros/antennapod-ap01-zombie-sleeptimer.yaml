@@ -1,0 +1,129 @@
+id: antennapod-ap01-zombie-sleeptimer
+title: "AntennaPod AP-01 (PR #9002): EpisodeSleepTimer leaks ShakeListener & EventBus on seek-to-end"
+pstack_ref: "https://mobile-dev-harness.github.io/pstack_mobile_landing/?repo=antennapod#cases"
+upstream_issue: "https://github.com/AntennaPod/AntennaPod/issues/9000"
+upstream_pr: "https://github.com/AntennaPod/AntennaPod/pull/9002"
+
+app:
+  repo: "AntennaPod/AntennaPod"
+  package: "de.danoeh.antennapod.debug"
+  red_ref: "origin/develop (69ed9d1)"
+  green_ref: "fix/episode-sleep-timer-lifecycle (47831bc)"
+  protected_bug_files:
+    - "playback/service/src/main/java/de/danoeh/antennapod/playback/service/Media3PlaybackService.java"
+    - "playback/service/src/main/java/de/danoeh/antennapod/playback/service/internal/EpisodeSleepTimer.java"
+
+device:
+  platform: android
+  recommended_avd: "pmv_api35_phone"
+  system_image: "system-images;android-35;google_apis;arm64-v8a"
+
+seeding:
+  tier: 1
+  description: "Serve synthesized local MP3 episodes via `LocalPodcastRssServer` + `adb reverse tcp:18081` and subscribe via OnlineFeedViewActivity deep link; zero app code modification."
+
+steps:
+  - action: clear_app_data
+  - action: grant_permissions
+    permissions:
+      - "android.permission.POST_NOTIFICATIONS"
+  - action: start_rss_server
+    name: "rss"
+    port: 18081
+    reverse: true
+    media_files:
+      - "{FIXTURE_DIR}/ep_long.mp3"
+      - "{FIXTURE_DIR}/ep1.mp3"
+  - action: shell
+    args:
+      - "am"
+      - "start"
+      - "-a"
+      - "android.intent.action.VIEW"
+      - "-d"
+      - "http://127.0.0.1:18081/feed.xml"
+      - "-t"
+      - "application/rss+xml"
+      - "de.danoeh.antennapod.debug"
+  - action: tap_selector
+    resource_id_suffix: "butSubscribe"
+    timeout_sec: 12.0
+  - action: sleep
+    seconds: 2.0
+  - action: tap_selector
+    text: "PMV Test Episode 1"
+    timeout_sec: 10.0
+  - action: sleep
+    seconds: 0.6
+  - action: tap_selector
+    resource_id_suffix: "butAction1"
+    timeout_sec: 8.0
+  - action: sleep
+    seconds: 2.0
+  - action: tap_selector
+    resource_id_suffix: "fragmentLayout"
+    timeout_sec: 10.0
+  - action: sleep
+    seconds: 0.8
+  - action: tap_selector
+    resource_id_suffix: "set_sleeptimer_item"
+    timeout_sec: 8.0
+  - action: sleep
+    seconds: 0.6
+  - action: tap_selector
+    resource_id_suffix: "sleepTimerType"
+    timeout_sec: 5.0
+  - action: sleep
+    seconds: 0.4
+  - action: tap_selector
+    text_contains: "episode"
+    timeout_sec: 5.0
+  - action: sleep
+    seconds: 0.4
+  - action: tap_selector
+    resource_id_suffix: "setSleeptimerButton"
+    timeout_sec: 5.0
+  - action: sleep
+    seconds: 0.8
+  - action: screenshot
+    name: "01-episode-timer-armed.png"
+  - action: tap_selector
+    resource_id_suffix: "touch_outside"
+    timeout_sec: 5.0
+  - action: sleep
+    seconds: 0.6
+  - action: probe_sensors
+    package: "de.danoeh.antennapod.debug"
+    save_as: "sensors_before_seek"
+  - action: tap_selector
+    resource_id_suffix: "sbPosition"
+    x_ratio: 0.995
+    y_ratio: 0.5
+    timeout_sec: 5.0
+  - action: sleep
+    seconds: 4.5
+  - action: probe_sensors
+    package: "de.danoeh.antennapod.debug"
+    save_as: "sensors_after_seek_end"
+  - action: screenshot
+    name: "02-after-seek-to-end.png"
+
+assertions:
+  red:
+    - probe: "sensors_before_seek"
+      field: "active_count"
+      op: "=="
+      value: 0
+    - probe: "sensors_after_seek_end"
+      field: "active_count"
+      op: ">="
+      value: 1
+  green:
+    - probe: "sensors_before_seek"
+      field: "active_count"
+      op: "=="
+      value: 0
+    - probe: "sensors_after_seek_end"
+      field: "active_count"
+      op: "=="
+      value: 0
