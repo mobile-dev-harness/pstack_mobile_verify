@@ -3,6 +3,13 @@
 **Agent-oriented real-emulator mobile bug reproduction & RED → GREEN verification harness** built for defects discovered by [`pstack`](https://mobile-dev-harness.github.io/pstack_mobile_landing/) and integrated with [`MadeAgents/mobile-use`](https://github.com/MadeAgents/mobile-use).
 
 > Companion case-study site: [mobile-dev-harness/pstack_mobile_landing](https://mobile-dev-harness.github.io/pstack_mobile_landing/)
+>
+> **Companion Skill on top of [`pstack`](https://github.com/backnotprop/pstack)** — install into Claude Code, Cursor, Codex, Antigravity, or OpenCode in one command:
+> ```bash
+> npx skills add mobile-dev-harness/pstack_mobile_verify
+> # Or in Antigravity:
+> agy plugin install https://github.com/mobile-dev-harness/pstack_mobile_verify
+> ```
 
 ---
 

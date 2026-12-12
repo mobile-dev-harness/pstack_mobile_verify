@@ -1,0 +1,32 @@
+{
+  "name": "pstack-mobile-verify",
+  "displayName": "pstack Mobile Verify",
+  "version": "0.1.0",
+  "description": "Companion mobile verification harness & Agent Skill on top of pstack: translate TLA+/statechart findings into real Android emulator / iOS Simulator RED->GREEN proofs using MadeAgents/mobile-use, device mocks, isolated worktree seeding guards, and deterministic system probes.",
+  "author": {
+    "name": "mobile-dev-harness"
+  },
+  "homepage": "https://mobile-dev-harness.github.io/pstack_mobile_landing/",
+  "repository": "https://github.com/mobile-dev-harness/pstack_mobile_verify",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": [
+    "pstack",
+    "mobile-use",
+    "android",
+    "ios",
+    "emulator",
+    "verification",
+    "tla-plus",
+    "statechart"
+  ],
+  "category": "developer-tools",
+  "tags": [
+    "mobile",
+    "android",
+    "verification",
+    "testing",
+    "pstack"
+  ],
+  "skills": "./skills/"
+}
